@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dolcy Café – Bowls, Wraps, Smoothies & Coffee</title>
+<meta name="description" content="Order from Dolcy Café: fresh bowls, wraps, smoothies, matcha and coffee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf9f6;--ink:#1f1f1f;--pink:#f590a8;--pink-soft:#fbe3ea;--wine:#8a2a4a;--card:#fff;--line:#ece8e2;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Raleway,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:100px}
+h1,h2,h3,.brand,.price{font-family:Outfit,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,textarea,select{font:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+img{display:block;width:100%;height:100%;object-fit:cover;background:linear-gradient(135deg,#f6d6df,#efe4d6)}
+[hidden]{display:none!important}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg)}
+.top{display:flex;align-items:center;justify-content:space-between;height:72px}
+.ibtn{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px #0001;position:relative}
+.ibtn.dark{background:var(--ink);color:#fff}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--pink);color:var(--ink);font-size:11px;font-weight:700;border-radius:10px;min-width:18px;height:18px;display:grid;place-items:center}
+.dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.brand{font-size:32px;font-weight:800;color:var(--pink);letter-spacing:-1px}
+.right{display:flex;gap:10px}
+.sr{position:absolute;left:-9999px}
+
+.loc{display:flex;justify-content:space-between;align-items:center;margin:4px 0 14px}
+.loc button{text-align:left}
+.loc small{display:block;font-size:11px;letter-spacing:.08em;color:#777;font-weight:600}
+.loc b{font-size:16px}
+.loc em{font-style:normal;color:var(--wine);font-size:12px;font-weight:700;margin-left:6px}
+.mode{display:flex;background:#fff;border-radius:30px;padding:4px}
+.mode button{padding:8px 14px;border-radius:24px;font-weight:600;font-size:14px}
+.mode button.on{background:var(--pink-soft)}
+.search{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:15px}
+.strip{margin:14px 0;background:var(--pink-soft);padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px}
+
+/* hero carousel */
+.hero{position:relative;border-radius:var(--r);overflow:hidden;height:340px;background:#8d837f}
+.slides{display:flex;height:100%;transition:transform .6s}
+.slide{min-width:100%;position:relative;display:block}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0008,#0000 70%)}
+.slide .cap{position:absolute;left:32px;bottom:32px;color:#fff;max-width:420px;z-index:1}
+.slide .cap small{letter-spacing:.15em;font-weight:700;font-size:12px}
+.slide .cap h1{font-size:38px;line-height:1.05;margin-top:6px}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0 20px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#d8d2cc;cursor:pointer}
+.dots i.on{background:var(--pink);width:20px;border-radius:4px}
+
+.signin{background:linear-gradient(90deg,#fdf0f3,#fbe3ea);border:1px solid #f6cbd6;border-radius:14px;padding:14px}
+.signin p{font-size:13px;font-weight:600;color:var(--wine);margin-bottom:10px}
+.signin form{display:flex;gap:8px}
+.signin span{background:#fff;border-radius:10px;padding:12px;font-weight:700}
+.signin input{flex:1;border:0;border-radius:10px;padding:12px}
+.btn{background:var(--pink);font-weight:700;padding:12px 20px;border-radius:10px;display:inline-block;text-align:center}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{background:#fff;border:1px solid var(--line)}
+.btn.block{display:block;width:100%}
+
+/* sections */
+section{margin-top:34px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sh h2{font-size:22px;display:inline-block;border-bottom:3px solid var(--pink);padding-bottom:2px}
+.sh .tag{background:var(--pink);font-size:11px;font-weight:800;padding:4px 10px;border-radius:12px;margin-left:10px;letter-spacing:.05em}
+.more{color:var(--wine);font-weight:700;font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{height:180px;position:relative}
+.pill{position:absolute;top:10px;left:10px;background:#fff;border-radius:12px;font-size:11px;font-weight:700;padding:3px 9px}
+.pill.new{background:var(--pink)}
+.fav{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:#fffd;font-size:16px;color:var(--wine)}
+.card .bd{padding:14px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:16px}
+.card p{font-size:13px;color:#555;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px}
+.price{font-weight:700;font-size:18px}
+.add{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:20px;line-height:1}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:#777}
+
+.chips{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding-bottom:4px}
+.chips button{background:#fff;padding:9px 16px;border-radius:12px;font-weight:600;font-size:14px;white-space:nowrap}
+.chips button.on{background:var(--ink);color:#fff}
+
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:18px 8px}
+.cat{text-align:center;font-size:14px;font-weight:600;color:#444}
+.cat div{width:72px;height:72px;margin:0 auto 8px;border-radius:50%;overflow:hidden;border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.promo{border-radius:var(--r);padding:20px;color:#fff;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
+.promo small{font-weight:800;font-size:12px;letter-spacing:.08em}
+.promo h3{font-size:22px}
+.promo span{font-size:13px;font-weight:700}
+.green{background:linear-gradient(135deg,#2e5a3a,#1e3a28)}
+.plum{background:linear-gradient(135deg,#4a2638,#1f1a1c)}
+.plum small{color:var(--pink)}
+.sub{font-size:14px;color:#666;margin-top:4px}
+
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.yours .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.yours .row a{background:var(--bg);border-radius:14px;padding:18px;font-weight:700;text-align:center}
+.yours .row a i{display:block;font-style:normal;font-size:26px;margin-bottom:6px}
+
+.way{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.story{position:relative;border-radius:var(--r);overflow:hidden;min-height:430px;color:#fff}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000b,#0003)}
+.story img{position:absolute;inset:0}
+.story .in{z-index:1;padding:28px;max-width:360px;position:absolute;bottom:0}
+.story small{color:var(--pink);font-weight:800;letter-spacing:.08em;font-size:12px}
+.story h3{font-size:28px;margin:6px 0 8px}
+.story p{font-size:14px;line-height:1.5}
+.story .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.story .tags span{border:1px solid #fff8;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:700}
+.ingr{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.ingr .ph{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.ingr .bd{padding:16px}
+.ingr p{font-size:13px;color:#555;margin:4px 0 6px}
+.cta{margin-top:14px;background:linear-gradient(90deg,#231c1d 70%,#2d2425);color:#fff;border-radius:var(--r);padding:26px}
+.cta small{color:var(--pink);font-weight:800;letter-spacing:.08em;font-size:12px}
+.cta h3{font-size:24px;margin:4px 0 12px}
+.cta .btn{border-radius:20px;color:#fff}
+
+/* inner pages */
+.page{padding-top:10px}
+.back{display:inline-flex;gap:6px;font-weight:700;margin-bottom:14px}
+.pagehero{border-radius:24px;padding:34px;background:linear-gradient(135deg,#eef1e6,#f6f0e6)}
+.pagehero.darkh{background:linear-gradient(135deg,#2a2223,#171314);color:#fff}
+.pagehero small{font-weight:800;letter-spacing:.1em;font-size:12px;color:#5b6b52}
+.pagehero.darkh small{color:var(--pink)}
+.pagehero h1{font-size:44px;line-height:1.05;margin:10px 0}
+.pagehero p{max-width:560px;line-height:1.5}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.stats span{background:#fff;border-radius:14px;padding:6px 12px;font-size:12px;font-weight:700}
+.ttl{font-size:30px;margin-bottom:4px}
+.nut{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.nut .panel h3{font-size:16px}
+.nut .panel b{display:block;color:var(--wine);font-size:12px;margin:4px 0 8px}
+.nut .panel p{font-size:13px;color:#555;line-height:1.5}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.post{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left}
+.post .ph{height:150px;position:relative}
+.post h3{padding:12px 14px 16px;font-size:17px}
+.stamps{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:14px 0 20px}
+.stamps i{aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+.stamps i.got{background:var(--pink);color:#fff}
+.rowlink{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px;text-align:left}
+.rowlink i{font-style:normal;width:40px;height:40px;border-radius:10px;background:var(--pink-soft);display:grid;place-items:center}
+.rowlink small{display:block;color:#666;font-size:12px}
+.rowlink::after{content:"›";margin-left:auto;font-size:22px}
+.field{display:block;margin:12px 0}
+.field span{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.toggle input{width:44px;height:24px;accent-color:var(--wine)}
+.legal{max-width:760px;margin:0 auto;line-height:1.7}
+.legal h1{font-size:44px}
+.legal h2{margin:26px 0 8px}
+.legal p,.legal li{margin-bottom:8px}
+.legal ul{padding-left:20px}
+.order{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* dialogs */
+dialog{border:0;border-radius:22px;padding:26px;width:min(460px,92vw);background:var(--bg);color:var(--ink);margin:auto}
+dialog::backdrop{background:#0007;backdrop-filter:blur(3px)}
+dialog[open]{animation:dlg .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes dlg{from{opacity:0;transform:translateY(20px) scale(.97)}}
+dialog.sheet{margin:0 0 0 auto;height:100vh;max-height:100vh;border-radius:22px 0 0 22px;width:min(420px,100vw)}
+dialog.sheet[open]{animation:sheet .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes sheet{from{transform:translateX(100%)}}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dh h2{font-size:24px}
+.x{width:36px;height:36px;border-radius:50%;background:#fff;font-size:16px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.modes button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;font-size:13px}
+.modes button b{display:block;font-size:15px}
+.modes button.on,.outlet.on{border-color:var(--pink);background:var(--pink-soft)}
+.outlet{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:8px;font-size:13px}
+.outlet b{font-size:15px}
+.line{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:54px;height:54px;border-radius:12px}
+.line div{flex:1}
+.qty{display:flex;align-items:center;gap:8px;background:#fff;border-radius:20px;padding:2px}
+.qty button{width:28px;height:28px;border-radius:50%;background:var(--pink-soft);font-weight:800}
+.chat{max-height:260px;overflow:auto;margin:12px 0;display:flex;flex-direction:column;gap:8px}
+.msg{padding:10px 14px;border-radius:14px;max-width:85%;font-size:14px;background:#fff}
+.msg.me{align-self:flex-end;background:var(--pink-soft)}
+.note{padding:12px;border-radius:12px;background:#fff;margin-top:8px;font-size:14px}
+.note small{display:block;color:#777}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{margin-top:40px;padding:30px 0;border-top:1px solid var(--line);font-size:13px;color:#777}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer a:hover{color:var(--wine)}
+
+/* bottom bar */
+.bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;padding:10px 16px;z-index:20}
+.bar .cart{border-radius:14px;padding:16px;font-weight:700;color:#fff;text-align:center;background-size:200% 100%;background-image:linear-gradient(90deg,var(--pink),#f7a7b9,var(--pink));animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.bar a{text-align:center;font-size:12px;font-weight:700}
+.bar a.on{color:var(--wine)}
+
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:30;visibility:hidden}
+.drawer.open{visibility:visible}
+.drawer .shade{position:absolute;inset:0;background:#0006;opacity:0;transition:.3s}
+.drawer.open .shade{opacity:1}
+.drawer nav{position:absolute;top:0;left:0;bottom:0;width:280px;background:var(--bg);padding:18px;transform:translateX(-100%);transition:.3s;overflow:auto}
+.drawer.open nav{transform:none}
+.drawer .welcome{display:block;width:100%;text-align:left;background:var(--pink);border-radius:14px;padding:12px;margin:14px 0;color:#fff;font-weight:700}
+.drawer .welcome small{display:block;font-weight:500;font-size:12px}
+.drawer h4{font-size:11px;letter-spacing:.1em;color:#888;margin:16px 0 6px}
+.drawer nav a{display:block;padding:10px 4px;font-weight:600;transition:padding .2s,color .2s}
+.drawer nav a:hover{padding-left:12px;color:var(--wine)}
+
+/* animations */
+.card,.promo,.cat div,.yours .row a,.ingr,.post,.rowlink{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover,.promo:hover,.yours .row a:hover,.ingr:hover,.post:hover,.rowlink:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0000001a}
+.card .ph,.ingr .ph,.post .ph{overflow:hidden}
+.card img,.story img,.ingr img,.post img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.card:hover img,.story:hover img,.ingr:hover img,.post:hover img{transform:scale(1.08)}
+.cat:hover div{transform:scale(1.1) rotate(-4deg)}
+.add{transition:transform .2s,background .2s}
+.add:hover{background:var(--pink);color:var(--ink);transform:rotate(90deg)}
+.add.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.35)}}
+.badge.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.6)}60%{transform:scale(.9)}}
+.slide .cap>*{opacity:0;transform:translateY(20px);transition:.7s .2s}
+.slide.active .cap>*{opacity:1;transform:none}
+.slide.active .cap h1{transition-delay:.35s}
+.slide img{transition:transform 5s linear}
+.slide.active img{transform:scale(1.08)}
+.dots i{transition:width .3s,background .3s}
+.brand{display:inline-block;transition:transform .3s}
+.brand:hover{transform:scale(1.08) rotate(-3deg)}
+.btn{transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.strip{animation:fadeDown .6s both}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-10px)}}
+.page{animation:fadeUp .45s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+.chips button{transition:background .25s,color .25s,transform .2s}
+.chips button:active{transform:scale(.94)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.reveal.in{opacity:1;transform:none}
+.reveal.in:is(.card,.promo,.ingr,.post):hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr 1fr}.duo,.way{grid-template-columns:1fr}
+ .yours .row{grid-template-columns:1fr 1fr}.hero{height:240px}.slide .cap h1{font-size:26px}
+ .bar{grid-template-columns:1.6fr 1fr 1fr}.pagehero h1,.legal h1{font-size:32px}
+ .stamps{grid-template-columns:repeat(4,1fr)}.modes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="sr" href="#main">Skip to main content</a>
+
+<header>
+ <div class="wrap top">
+  <button class="ibtn" id="menuBtn" aria-label="Open menu">☰</button>
+  <a href="#/" class="brand">dolcy</a>
+  <div class="right">
+   <button class="ibtn" data-act="notifs" aria-label="Notifications">🔔<span class="dot" id="notifDot" hidden></span></button>
+   <button class="ibtn dark" data-act="cart" aria-label="Cart">👜<span class="badge" id="count">0</span></button>
+   <button class="ibtn" data-act="account" aria-label="Account">👤</button>
+  </div>
+ </div>
+</header>
+
+<main id="main" class="wrap">
+ <!-- HOME -->
+ <div id="home">
+  <div class="loc">
+   <button data-act="mode"><small>📍 <span id="modeLbl">TAKEAWAY</span></small><b id="outletLbl">Main Street</b> ▾<em id="etaLbl">Usually 5–15 min</em></button>
+   <div class="mode" id="modeToggle"><button data-mode="dine">Dine in</button><button data-mode="delivery">Delivery</button></div>
+  </div>
+  <input class="search" type="search" id="search" placeholder="🔍  Search the full menu...">
+  <div class="strip">🛵 Free delivery on orders ₹1,000+</div>
+
+  <div class="hero" aria-label="Featured">
+   <div class="slides" id="slides">
+    <a href="#/menu/coffee" class="slide"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200" alt=""><div class="cap"><small>MEET THE</small><h1>Pistachio Collection</h1></div></a>
+    <a href="#/menu/bowls" class="slide"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200" alt=""><div class="cap"><small>FRESH TODAY</small><h1>Bowls built your way</h1></div></a>
+    <a href="#/menu/smoothies" class="slide"><img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=1200" alt=""><div class="cap"><small>NEW</small><h1>Smoothie season</h1></div></a>
+   </div>
+  </div>
+  <div class="dots" id="dots"></div>
+
+  <div class="signin" id="signinBox">
+   <p>Sign in with your phone · collect stamps, earn Dolcy points</p>
+   <form id="inlineLogin"><span>+91</span><input type="tel" name="phone" placeholder="Enter phone number" pattern="[0-9]{10}" required><button class="btn">Get OTP</button></form>
+  </div>
+
+  <section>
+   <div class="sh"><div><h2>New Brews</h2><span class="tag">NEW LAUNCH</span></div></div>
+   <div class="grid" id="newGrid"></div>
+  </section>
+
+  <div class="chips" id="chips"><button class="on" data-f="all">All</button><button data-f="protein">High Protein</button><button data-f="gf">Gluten-Free</button></div>
+
+  <section>
+   <div class="sh"><h2>Shop by Category</h2></div>
+   <div class="cats" id="cats"></div>
+  </section>
+
+  <section>
+   <div class="sh"><h2>Top Picks</h2></div>
+   <div class="grid" id="topGrid"></div>
+  </section>
+
+  <section class="duo">
+   <a href="#/rewards" class="promo green"><small>DOLCY PACKS</small><h3>Prepay for your favourites</h3><span>Meals &amp; drinks · Explore packs →</span></a>
+   <a href="#/rewards" class="promo plum"><small>DOLCY 1% CLUB</small><h3>More from your routine</h3><span>Food, drink &amp; member benefits · Explore Club →</span></a>
+  </section>
+
+  <section>
+   <div class="sh"><div><h2 style="border:0">Build a bowl your way</h2><p class="sub">Bowls, salads and wraps made to customise</p></div><a href="#/menu" class="more">Full menu →</a></div>
+   <div class="grid" id="bowlGrid"></div>
+  </section>
+
+  <section class="panel yours">
+   <div class="sh"><h2>Your Dolcy</h2><a href="#/settings" class="more">Account →</a></div>
+   <div class="row">
+    <a href="#/orders"><i>🧾</i>My orders</a><a href="#/favourites"><i>♡</i>Favourites</a><a href="#/rewards"><i>⭐</i>Rewards</a><a href="#/settings"><i>⚙️</i>Settings</a>
+   </div>
+  </section>
+
+  <section>
+   <div class="sh"><h2>The Dolcy way</h2></div>
+   <div class="way">
+    <div class="story">
+     <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200" alt="">
+     <div class="in">
+      <small>OUR STORY</small>
+      <h3>Real food. Made right.</h3>
+      <p>Dolcy started with a simple idea: eating well shouldn't mean eating boring. So we built a kitchen around honest ingredients, bold flavour and zero shortcuts. Bowls, wraps, smoothies and coffee made fresh every day.</p>
+      <div class="tags"><span>Honest ingredients</span><span>Full flavour</span><span>Zero shortcuts</span></div>
+      <a href="#/journal"><b>Read our story →</b></a>
+     </div>
+    </div>
+    <div class="ingr">
+     <div class="ph">
+      <img src="https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=400" alt="">
+      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=400" alt="">
+      <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400" alt="">
+      <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=400" alt="">
+     </div>
+     <div class="bd"><h3>Ingredients</h3><p>Nutrition and allergen reference.</p><a href="#/nutrition" class="more">Explore ingredients →</a></div>
+    </div>
+   </div>
+   <div class="cta"><small>READY WHEN YOU ARE</small><h3>Build a bowl that fits your day</h3><a href="#/menu/bowls" class="btn">Order now →</a></div>
+  </section>
+ </div>
+
+ <!-- OTHER PAGES render here -->
+ <div id="view" hidden></div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Dolcy Café</span><span><a href="#/privacy">Privacy</a> · <a href="#/terms">Terms</a> · <a href="#/refund">Refunds</a> · <a href="#" data-act="help">Help</a></span></div></footer>
+
+<div class="bar">
+ <a href="#" class="cart" id="cartBtn" data-act="cart">👜 Add items</a>
+ <a href="#/" id="tabHome" class="on">🏠<br>Home</a>
+ <a href="#/rewards" id="tabRewards">☆<br>Rewards</a>
+</div>
+
+<div class="drawer" id="drawer">
+ <div class="shade" data-close></div>
+ <nav aria-label="Main">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="brand">dolcy</span><button class="ibtn" data-close aria-label="Close menu">✕</button></div>
+  <button class="welcome" data-act="account" id="welcome">welcome<small>Sign in to see your rewards</small></button>
+  <a href="#/">🏠 Home</a>
+  <h4>ORDER</h4><a href="#/menu">🍴 Order food</a><a href="#/orders">🧾 My orders</a><a href="#/favourites">♡ Favourites</a><a href="#/nutrition">🥗 What's in your food</a><a href="#/journal">📖 Dolcy journal</a>
+  <h4>REWARDS</h4><a href="#/rewards">⭐ Rewards</a><a href="#/settings">⚙️ Settings</a>
+  <h4>HELP &amp; LEGAL</h4><a href="#" data-act="help">💬 Help &amp; support</a><a href="#/privacy">🛡 Privacy policy</a><a href="#/terms">📄 Terms of service</a><a href="#/refund">↩ Refund policy</a>
+ </nav>
+</div>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- data ---------- */
+const U=id=>`https://images.unsplash.com/photo-${id}?w=600`;
+const IMG={coffee:U('1495474472287-4d71bcdd2085'),latte:U('1509042239860-f550ce710b93'),bowl:U('1512621776951-a57141f2eefd'),
+ bowl2:U('1546069901-ba9599a7e63c'),smooth:U('1505252585461-04db1eb84625'),wrap:U('1626700051175-6818013e1d4f'),cake:U('1578985545062-69928b1d9587'),
+ salad:U('1540420773420-3366772f4999'),veg:U('1490645935967-10de6ba17061'),table:U('1498837167922-ddd27525d352'),food:U('1515543904379-3d757afe72e4')};
+const ITEMS=[
+ {id:'phc',n:'Pistachio Hot Chocolate',p:425,img:IMG.coffee,c:'coffee',neu:1,kcal:'310',pro:9,d:'Rich cocoa, pistachio cream, crushed pistachio'},
+ {id:'pl',n:'Pistachio Latte',p:380,img:IMG.latte,c:'coffee',neu:1,kcal:'240',pro:8,d:'Double shot, pistachio milk, toasted nut crumble'},
+ {id:'ib',n:'Italian Grain Bowl',p:450,img:IMG.bowl,c:'bowls',best:1,kcal:'592–750',pro:34,t:'protein',d:'Basil pesto, slow-cooked pomodoro, sweet peppers'},
+ {id:'mb',n:'Mexican Grain Bowl',p:450,img:IMG.bowl2,c:'bowls',best:1,kcal:'583–741',pro:32,t:'protein gf',d:'Charred corn salsa and black beans, cooled by guacamole'},
+ {id:'lb',n:'Lebanese Grain Bowl',p:450,img:IMG.salad,c:'bowls',best:1,kcal:'560–720',pro:28,t:'protein',d:'Smoky muhammara, sundried tomato hummus, pickled beets'},
+ {id:'pb',n:'Peri Peri Grain Bowl',p:450,img:IMG.bowl,c:'bowls',kcal:'574–732',pro:31,t:'protein gf',d:'Peri peri paneer, beetroot hummus, fresh herbs'},
+ {id:'byo',n:'Build Your Own',p:450,img:IMG.bowl2,c:'bowls',kcal:'varies',pro:0,d:'Pick your grain, protein, toppings and sauces'},
+ {id:'iw',n:'Indian Wrap',p:450,img:IMG.wrap,c:'wraps',best:1,kcal:'540',pro:24,t:'protein',d:'Roasted chickpeas, pickled papaya, tangy onions, crunchy greens'},
+ {id:'cw',n:'Chicken Caesar Wrap',p:420,img:IMG.wrap,c:'wraps',kcal:'610',pro:36,t:'protein',d:'Grilled chicken, crisp romaine, parmesan, light caesar'},
+ {id:'ts',n:'Tropical Sunset',p:399,img:IMG.smooth,c:'smoothies',kcal:'166',pro:4,t:'gf',d:'Mango, pineapple, passion fruit, coconut water'},
+ {id:'mm',n:'Mulberry Midnight',p:550,img:IMG.smooth,c:'smoothies',best:1,kcal:'543',pro:30,t:'protein gf',d:'Mulberry, cacao, oats, whey, almond butter'},
+ {id:'bp',n:'Berry Protein Shake',p:450,img:IMG.smooth,c:'smoothies',kcal:'380',pro:28,t:'protein gf',d:'Mixed berries, Greek yoghurt, whey, banana'},
+ {id:'hm',n:'Hot Matcha Latte',p:330,img:IMG.latte,c:'matcha',kcal:'81',pro:3,t:'gf',d:'Ceremonial matcha, steamed oat milk'},
+ {id:'im',n:'Iced Matcha Latte',p:330,img:IMG.coffee,c:'matcha',best:1,kcal:'72',pro:3,t:'gf',d:'Ceremonial matcha over ice, your choice of milk'},
+ {id:'sm',n:'Strawberry Matcha',p:390,img:IMG.latte,c:'matcha',kcal:'140',pro:3,t:'gf',d:'Strawberry purée, milk, layered matcha'},
+ {id:'cc',n:'Dolcy Cold Coffee',p:270,img:IMG.coffee,c:'coffee',best:1,kcal:'190',pro:6,t:'gf',d:'Slow-brewed, lightly sweet, extra creamy'},
+ {id:'sl',n:'Spanish Latte',p:320,img:IMG.latte,c:'coffee',kcal:'210',pro:7,t:'gf',d:'Espresso, condensed milk, steamed milk'},
+ {id:'br',n:'Fudge Brownie',p:220,img:IMG.cake,c:'desserts',kcal:'420',pro:5,d:'Dark chocolate, sea salt, walnut crunch'},
+ {id:'cp',n:'Chia Berry Parfait',p:290,img:IMG.cake,c:'desserts',kcal:'260',pro:9,t:'gf',d:'Chia pudding, berry compote, granola'},
+];
+const byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const CATS=[['bestsellers','Best Sellers',IMG.bowl],['bowls','Bowls',IMG.bowl2],['wraps','Wraps',IMG.wrap],['smoothies','Smoothies',IMG.smooth],['matcha','Matcha',IMG.latte],['coffee','Coffee',IMG.coffee],['desserts','Desserts',IMG.cake]];
+const OUTLETS=[
+ {id:'main',n:'Main Street',a:'12, Main Street, City Centre',h:'Drinks from 8 AM · food from 11 AM · closes 10:30 PM'},
+ {id:'park',n:'Park Avenue',a:'45, Park Avenue, Near Central Park',h:'Drinks from 9 AM · food from 12 PM · closes 11 PM'},
+ {id:'mall',n:'Riverside Mall',a:'Level 2, Riverside Mall',h:'Drinks from 10 AM · food from 12 PM · closes 10 PM'},
+];
+const POSTS=[
+ {t:'Seasonal Eating: A Working Guide',tag:'Nutrition',img:IMG.veg},
+ {t:'How to Choose a Healthy Lunch Spot',tag:'Lifestyle',img:IMG.table},
+ {t:'Eating Out Well Without Counting Anything',tag:'Wellness',img:IMG.salad},
+ {t:'Meal Prep That Survives a Work Week',tag:'Wellness',img:IMG.bowl},
+ {t:'Why We Cook Our Grains the Slow Way',tag:'Recipes',img:IMG.food},
+ {t:'Matcha 101: Grades, Taste and Caffeine',tag:'Nutrition',img:IMG.latte},
+];
+
+/* ---------- state (localStorage) ---------- */
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('dolcy_'+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem('dolcy_'+k,JSON.stringify(v));
+const S={cart:load('cart',{}),user:load('user',null),orders:load('orders',[]),favs:load('favs',[]),
+ mode:load('mode','takeaway'),outlet:load('outlet','main'),addr:load('addr',''),stamps:load('stamps',0),
+ prefs:load('prefs',{orderUpdates:true,offers:true,sms:false,diet:[]})};
+const persist=()=>Object.entries(S).forEach(([k,v])=>save(k,v));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200);};
+
+/* ---------- cards ---------- */
+const card=i=>`<article class="card" data-name="${i.n.toLowerCase()}" data-t="${i.t||''}">
+ <div class="ph"><img src="${i.img}" alt="${i.n}" loading="lazy">${i.neu?'<span class="pill new">NEW</span>':i.kcal?`<span class="pill">${i.kcal} kcal</span>`:''}
+ <button class="fav" data-fav="${i.id}" aria-label="Favourite ${i.n}">${S.favs.includes(i.id)?'♥':'♡'}</button></div>
+ <div class="bd"><h3>${i.n}</h3>${i.d?`<p>${i.d}</p>`:''}<div class="ft"><span class="price">₹${i.p}</span><button class="add" data-add="${i.id}" aria-label="Add ${i.n}">+</button></div></div></article>`;
+const cards=list=>list.length?list.map(card).join(''):'<p class="empty">Nothing here yet.</p>';
+
+$('#newGrid').innerHTML=cards(ITEMS.filter(i=>i.neu));
+$('#topGrid').innerHTML=cards(['ib','mb','ts','mm','hm','im','cc'].map(id=>byId[id]));
+$('#bowlGrid').innerHTML=cards(['byo','iw','mb','ib','lb','pb'].map(id=>byId[id]));
+$('#cats').innerHTML=CATS.map(([id,n,img])=>`<a href="#/menu/${id}" class="cat"><div><img src="${img}" alt="" loading="lazy"></div>${n}</a>`).join('');
+
+/* ---------- cart ---------- */
+const cartCount=()=>Object.values(S.cart).reduce((a,b)=>a+b,0);
+const cartTotal=()=>Object.entries(S.cart).reduce((a,[id,q])=>a+byId[id].p*q,0);
+function syncCart(){
+ const n=cartCount();$('#count').textContent=n;
+ $('#cartBtn').textContent=n?`👜 View cart (${n}) · ₹${cartTotal()}`:'👜 Add items';persist();
+}
+function addToCart(id,btn){
+ S.cart[id]=(S.cart[id]||0)+1;syncCart();toast(`${byId[id].n} added`);
+ [btn,$('#count')].forEach(el=>{if(!el)return;const c=el===btn?'pop':'bump';el.classList.remove(c);void el.offsetWidth;el.classList.add(c);});
+}
+function openCart(){
+ const ids=Object.keys(S.cart);
+ const sub=cartTotal(),del=S.mode==='delivery'&&sub<1000&&sub>0?49:0;
+ openDlg(`<div class="dh"><h2>Your order</h2><button class="x" data-close>✕</button></div>
+ <p class="sub">${modeName()} · ${esc(S.mode==='delivery'?(S.addr||'Add address'):outlet().n)} <a href="#" data-act="mode" class="more">Change</a></p>
+ ${ids.length?ids.map(id=>{const i=byId[id];return `<div class="line"><img src="${i.img}" alt=""><div><b>${i.n}</b><br><small>₹${i.p}</small></div>
+  <div class="qty"><button data-dec="${id}" aria-label="Remove one">−</button><b>${S.cart[id]}</b><button data-inc="${id}" aria-label="Add one">+</button></div></div>`}).join('')+
+ `<div class="toggle"><span>Subtotal</span><b>₹${sub}</b></div>${S.mode==='delivery'?`<div class="toggle"><span>Delivery fee</span><b>${del?'₹'+del:'Free'}</b></div>`:''}
+  <div class="toggle"><span><b>Total</b></span><b class="price">₹${sub+del}</b></div><br><button class="btn dark block" data-act="checkout">Place order →</button>`
+ :`<p class="empty">Your cart is empty.</p><a href="#/menu" class="btn block">Browse the menu</a>`}`,'sheet');
+}
+function checkout(){
+ if(!S.user)return login(checkout);
+ if(S.mode==='delivery'&&!S.addr)return openMode();
+ const sub=cartTotal();
+ S.orders.unshift({id:'D'+Date.now().toString().slice(-6),items:{...S.cart},total:sub+(S.mode==='delivery'&&sub<1000?49:0),date:new Date().toISOString(),mode:S.mode,where:S.mode==='delivery'?S.addr:outlet().n});
+ S.stamps=Math.min(8,S.stamps+1);S.cart={};syncCart();closeDlg();toast('Order placed 🎉');location.hash='#/orders';
+}
+
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg');
+function openDlg(html,cls=''){dlg.className=cls;dlg.innerHTML=html;if(!dlg.open)dlg.showModal();}
+function closeDlg(){dlg.open&&dlg.close();}
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg();});
+
+function login(after){
+ openDlg(`<div class="dh"><span class="brand">dolcy</span><button class="x" data-close>✕</button></div>
+ <h2>Welcome</h2><p class="sub">Log in to see your points, offers &amp; rewards</p>
+ <form id="phoneForm"><label class="field"><span>Mobile number</span><input name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" placeholder="+91 10-digit mobile number" required autofocus></label>
+ <button class="btn dark block">Send code</button></form>
+ <p style="text-align:center;margin-top:12px"><a href="#" data-close class="sub">Browse without signing in</a></p>`);
+ $('#phoneForm').onsubmit=e=>{e.preventDefault();otp(e.target.phone.value,after);};
+}
+function otp(phone,after){
+ // ponytail: demo login, no SMS backend. Wire a real OTP provider before launch.
+ openDlg(`<div class="dh"><h2>Enter code</h2><button class="x" data-close>✕</button></div>
+ <p class="sub">Sent to +91 ${esc(phone)} · demo: any 4 digits work</p>
+ <form id="otpForm"><label class="field"><span>4-digit code</span><input name="code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autofocus></label>
+ <button class="btn dark block">Verify</button></form>`);
+ $('#otpForm').onsubmit=e=>{e.preventDefault();S.user={phone,name:''};persist();syncUser();closeDlg();toast('Signed in ✓');
+  if(typeof after==='function')after();else route();};
+}
+function needLogin(fn){return S.user?fn():login(fn);}
+
+const modeName=()=>({dine:'Dine in',takeaway:'Takeaway',delivery:'Delivery'})[S.mode];
+const outlet=()=>OUTLETS.find(o=>o.id===S.outlet)||OUTLETS[0];
+function openMode(m=S.mode){
+ const modes=[['dine','Dine In','Eat at your selected Dolcy',''],['takeaway','Takeaway','Pick up from the counter','Usually 5–15 min'],['delivery','Delivery','Fresh food to your door','Usually 40–55 min']];
+ openDlg(`<div class="dh"><h2>How would you like to order?</h2><button class="x" data-close>✕</button></div>
+ <p class="sub">We'll remember this on this device. You can change it at checkout.</p>
+ <div class="modes">${modes.map(([id,n,d,eta])=>`<button data-pick-mode="${id}" class="${id===m?'on':''}"><b>${n}</b>${d}<br><small class="more">${eta}</small></button>`).join('')}</div>
+ ${m==='delivery'?`<form id="addrForm"><label class="field"><span>DELIVER TO</span><textarea name="addr" rows="3" required placeholder="House no, street, area, city">${esc(S.addr)}</textarea></label><button class="btn dark block">Save address</button></form>`
+ :`<h4 class="sub" style="font-weight:800">CHOOSE YOUR OUTLET</h4>${OUTLETS.map(o=>`<button class="outlet ${o.id===S.outlet?'on':''}" data-outlet="${o.id}"><b>${o.n}</b>${o.id===S.outlet?' <span class="more" style="float:right">Selected</span>':''}<br>${o.a}<br><small class="more">${o.h}</small></button>`).join('')}`}`);
+ const f=$('#addrForm');if(f)f.onsubmit=e=>{e.preventDefault();S.mode='delivery';S.addr=e.target.addr.value.trim();syncMode();closeDlg();toast('Delivery address saved');};
+}
+function syncMode(){
+ $('#modeLbl').textContent=modeName().toUpperCase();
+ $('#outletLbl').textContent=S.mode==='delivery'?(S.addr||'Add delivery address').slice(0,28):outlet().n;
+ $('#etaLbl').textContent=S.mode==='delivery'?'Usually 40–55 min':'Usually 5–15 min';
+ document.querySelectorAll('#modeToggle button').forEach(b=>b.classList.toggle('on',b.dataset.mode===S.mode));persist();
+}
+
+function openHelp(){
+ openDlg(`<div class="dh"><div><h2>How can we help?</h2><p class="sub">Chat with the Dolcy assistant</p></div><button class="x" data-close>✕</button></div>
+ ${S.user?'':'<p class="sub">Sign in to see your orders. <a href="#" data-act="account" class="more">Sign in</a></p>'}
+ <div id="topics">${['Missing or wrong item','My order is late','Refund or payment issue','Something else'].map(t=>`<button class="rowlink" data-topic="${t}"><i>💬</i>${t}</button>`).join('')}</div>
+ <div class="chat" id="chat"></div>
+ <form id="chatForm" style="display:flex;gap:8px"><input name="q" class="search" placeholder="Type your question..." required><button class="btn" style="background:var(--wine);color:#fff">Send</button></form>`);
+ $('#chatForm').onsubmit=e=>{e.preventDefault();say(e.target.q.value);e.target.reset();};
+}
+const REPLIES={'Missing or wrong item':"Sorry about that! Share your order ID and a photo of what arrived, and we'll credit or replace it right away.",
+ 'My order is late':"Let me check. Most orders arrive within the time shown at checkout. If it's 15+ minutes late, we'll add a free drink to your next order.",
+ 'Refund or payment issue':"Refunds go back to the original payment method within 5–7 working days. See our Refund policy for details.",
+ 'Something else':"Sure, tell me what's on your mind and a team member will reply within a few hours."};
+function say(q){
+ const c=$('#chat');$('#topics').hidden=true;
+ c.insertAdjacentHTML('beforeend',`<div class="msg me">${esc(q)}</div>`);
+ setTimeout(()=>{c.insertAdjacentHTML('beforeend',`<div class="msg">${REPLIES[q]||"Thanks! A Dolcy team member will get back to you shortly. Our support hours are 9 AM–10 PM."}</div>`);c.scrollTop=c.scrollHeight;},500);
+}
+
+function openNotifs(){
+ const n=[['Welcome to Dolcy 💗','Your first stamp is waiting. Place an order to start collecting.'],['New: Pistachio Collection','Hot chocolate & latte are live on the menu.'],
+  ...S.orders.slice(0,3).map(o=>[`Order ${o.id} confirmed`,`₹${o.total} · ${new Date(o.date).toLocaleString()}`])];
+ openDlg(`<div class="dh"><h2>Notifications</h2><button class="x" data-close>✕</button></div>${n.map(([t,d])=>`<div class="note"><b>${t}</b><small>${esc(d)}</small></div>`).join('')}`);
+ save('seenNotifs',true);$('#notifDot').hidden=true;
+}
+
+function openPost(i){
+ const p=POSTS[i];
+ openDlg(`<div class="dh"><small class="more">${p.tag.toUpperCase()}</small><button class="x" data-close>✕</button></div>
+ <div style="height:180px;border-radius:14px;overflow:hidden;margin-bottom:14px"><img src="${p.img}" alt=""></div><h2>${p.t}</h2>
+ <p class="sub" style="line-height:1.6;margin-top:10px">Good food habits are built on small, repeatable choices rather than strict rules. Start with a balanced plate: a grain, a protein, plenty of colour and a sauce you actually enjoy. Keep it simple, keep it seasonal, and don't let perfect get in the way of good.</p>
+ <p class="sub" style="line-height:1.6;margin-top:10px">At Dolcy we design every bowl around this idea, so the healthy option is also the tasty one.</p>`);
+}
+
+/* ---------- pages ---------- */
+const back='<a href="#/" class="back">← Back</a>';
+const gated=(title,fn)=>S.user?fn():`${back}<div class="panel" style="text-align:center;padding:50px 20px"><h1 class="ttl">${title}</h1><p class="sub">Sign in with your phone to see this.</p><br><button class="btn dark" data-act="account">Sign in</button></div>`;
+const PAGES={
+ menu(cat='bestsellers'){
+  const list=cat==='bestsellers'?ITEMS.filter(i=>i.best):cat==='all'?ITEMS:ITEMS.filter(i=>i.c===cat);
+  return `${back}<div class="loc" style="margin:0"><button data-act="mode"><small>📍 ${modeName().toUpperCase()}</small><b>${esc(S.mode==='delivery'?(S.addr||'Add address'):outlet().n)}</b> ▾</button></div>
+  <div class="chips" style="position:sticky;top:72px;background:var(--bg);z-index:5;padding:8px 0;margin-top:8px">${[...CATS.map(c=>[c[0],c[1]]),['all','All items']].map(([id,n])=>`<button class="${id===cat?'on':''}" data-go="#/menu/${id}">${n}</button>`).join('')}</div>
+  <section style="margin-top:16px"><div class="grid">${cards(list)}</div></section>`;
+ },
+ search(q=''){
+  q=decodeURIComponent(q).toLowerCase();
+  return `${back}<h1 class="ttl">Results for “${esc(q)}”</h1><section style="margin-top:16px"><div class="grid">${cards(ITEMS.filter(i=>(i.n+' '+i.d+' '+i.c).toLowerCase().includes(q)))}</div></section>`;
+ },
+ orders:()=>gated('My orders',()=>`${back}<h1 class="ttl">My orders</h1>${S.orders.length?S.orders.map(o=>`<div class="panel" style="margin-top:12px"><div class="order"><b>Order ${o.id}</b><span class="sub">${new Date(o.date).toLocaleString()}</span></div>
+   <p class="sub">${({dine:'Dine in',takeaway:'Takeaway',delivery:'Delivery'})[o.mode]} · ${esc(o.where)}</p>
+   <p style="margin:8px 0">${Object.entries(o.items).map(([id,q])=>`${q}× ${byId[id]?.n||id}`).join(', ')}</p>
+   <div class="order"><b class="price">₹${o.total}</b><button class="btn ghost" data-reorder="${o.id}">Reorder</button></div></div>`).join('')
+   :`<div class="panel" style="text-align:center;margin-top:12px"><p class="sub">No orders yet.</p><br><a href="#/menu" class="btn">Order food</a></div>`}`),
+ favourites:()=>gated('Favourites',()=>`${back}<h1 class="ttl">Favourites</h1><p class="sub">Tap ♡ on any item to save it here.</p><section style="margin-top:16px"><div class="grid">${cards(S.favs.map(id=>byId[id]).filter(Boolean))}</div></section>`),
+ settings:()=>gated('Settings',()=>`${back}<h1 class="ttl">Settings</h1>
+  <form id="settingsForm" class="panel" style="margin-top:12px">
+   <h3>Profile</h3>
+   <label class="field"><span>Name</span><input name="name" value="${esc(S.user.name)}" placeholder="Your name"></label>
+   <label class="field"><span>Phone</span><input value="+91 ${esc(S.user.phone)}" disabled></label>
+   <h3 style="margin-top:20px">Notifications</h3>
+   <label class="toggle"><span>Order updates</span><input type="checkbox" name="orderUpdates" ${S.prefs.orderUpdates?'checked':''}></label>
+   <label class="toggle"><span>Offers &amp; new launches</span><input type="checkbox" name="offers" ${S.prefs.offers?'checked':''}></label>
+   <label class="toggle"><span>SMS messages</span><input type="checkbox" name="sms" ${S.prefs.sms?'checked':''}></label>
+   <h3 style="margin-top:20px">Dietary preferences</h3>
+   ${['Vegetarian','High protein','Gluten-free','Dairy-free'].map(d=>`<label class="toggle"><span>${d}</span><input type="checkbox" name="diet" value="${d}" ${S.prefs.diet.includes(d)?'checked':''}></label>`).join('')}
+   <h3 style="margin-top:20px">Ordering</h3>
+   <button type="button" class="rowlink" data-act="mode"><i>📍</i><span>${modeName()}<small>${esc(S.mode==='delivery'?(S.addr||'No address'):outlet().n)}</small></span></button>
+   <br><button class="btn dark block">Save changes</button>
+  </form>
+  <div class="panel" style="margin-top:12px"><button class="btn ghost block" data-act="logout">Sign out</button><br><br>
+   <button class="btn ghost block" data-act="wipe" style="color:#b00020">Clear data on this device</button></div>`),
+ rewards:()=>`${back}<h1 class="ttl">Rewards &amp; wins</h1><p class="sub">Your balance, rewards and stamp progress</p>
+  <div class="panel" style="margin-top:14px;background:linear-gradient(135deg,#fdf0f3,#fbe3ea)"><h3>Your stamp card</h3>
+   <div class="stamps">${[...Array(8)].map((_,i)=>`<i class="${i<S.stamps?'got':''}">${i<S.stamps?'✓':i===3?'10% OFF':i===7?'FREE':''}</i>`).join('')}</div>
+   ${S.user?`<b>${S.stamps}/8 stamps</b><p class="sub">Every order earns a stamp. 4 stamps = 10% off, 8 = a free bowl.</p>`
+   :`<b>Sign in to see your rewards</b><p class="sub">Your points, stamps and offers appear here once you sign in.</p><br><button class="btn" data-act="account">Start collecting</button>`}</div>
+  <section><div class="sh"><h2>Rewards store</h2></div>
+   <button class="rowlink" data-act="soon"><i>🛍</i><span>Redeem points<small>Free food for your points</small></span></button>
+   <button class="rowlink" data-act="soon"><i>🌱</i><span>Dolcy rewards<small>Live rewards and stamp progress</small></span></button>
+   <button class="rowlink" data-act="soon"><i>📦</i><span>Dolcy Packs<small>Prepay for 5 or 10 meals and save up to 15%</small></span></button>
+   <button class="rowlink" data-act="soon"><i>💎</i><span>Dolcy 1% Club<small>Member pricing, early launches, birthday treat</small></span></button></section>`,
+ nutrition:()=>`${back}<div class="pagehero"><small>PUBLISHED MENU AND INGREDIENT NUTRITION</small><h1>What's in your food.</h1>
+   <p>Menu meals are shown per serving. Values are estimates from our recipes; customising your meal changes them.</p>
+   <div class="stats"><span>${ITEMS.length} menu items</span><span>Allergens listed</span><span>Updated monthly</span></div></div>
+  <section><h2 class="ttl">Menu nutrition</h2><p class="sub" style="margin-bottom:14px">Per serving, standard build.</p>
+   <div class="nut">${ITEMS.map(i=>`<div class="panel"><h3>${i.n}</h3><b>${i.kcal} kcal</b><p>${i.pro?i.pro+'g protein · ':''}${i.d}<br>${i.t?.includes('gf')?'Gluten-free':'Contains gluten'} · ${['bowls','wraps'].includes(i.c)?'May contain sesame, nuts':'Contains dairy (swap available)'}</p></div>`).join('')}</div></section>`,
+ journal(tag='All'){
+  tag=decodeURIComponent(tag);
+  return `${back}<div class="pagehero darkh"><small>DOLCY JOURNAL · ${POSTS.length} GUIDES</small><h1>Fresh ideas for eating well.</h1><p>Practical guides for balanced meals and everyday food choices, without miracle claims.</p></div>
+  <div class="chips">${['All','Nutrition','Lifestyle','Wellness','Recipes'].map(t=>`<button class="${t===tag?'on':''}" data-go="#/journal/${t}">${t}</button>`).join('')}</div>
+  <section style="margin-top:16px"><div class="posts">${POSTS.map((p,i)=>tag==='All'||p.tag===tag?`<button class="post" data-post="${i}"><div class="ph"><img src="${p.img}" alt="" loading="lazy"><span class="pill">${p.tag.toUpperCase()}</span></div><h3>${p.t}</h3></button>`:'').join('')}</div></section>`;
+ },
+ privacy:()=>legal('Privacy Policy',[
+  ['1. Introduction','This Privacy Policy explains how Dolcy Café ("Dolcy", "we", "us") collects, uses and protects your personal information when you visit our website or place an order.'],
+  ['2. Information we collect','<ul><li>Account details: your phone number and name.</li><li>Order information: items ordered, customisations, pickup or delivery address.</li><li>Device data: basic analytics if you accept optional cookies.</li></ul>'],
+  ['3. How we use it','To process orders, run the rewards program, provide support and, if you opt in, send offers.'],
+  ['4. Your choices','You can update your preferences in Settings or clear all data stored on this device at any time.'],
+  ['5. Contact','Questions? Reach us through Help &amp; support.']]),
+ terms:()=>legal('Terms of Service',[
+  ['1. Using our services','By ordering from Dolcy you agree to these terms. Menu items, prices and availability may change without notice.'],
+  ['2. Orders','An order is confirmed once you receive a confirmation. We may cancel orders we cannot fulfil and will refund any payment.'],
+  ['3. Rewards','Stamps and points have no cash value, cannot be transferred and may expire after 12 months of inactivity.'],
+  ['4. Allergens','Our kitchen handles nuts, dairy, gluten and sesame. We cannot guarantee any item is allergen-free.']]),
+ refund:()=>legal('Refund Policy',[
+  ['Wrong or missing items','Tell us within 24 hours through Help &amp; support and we will replace the item or issue a refund.'],
+  ['Quality issues','If something is not right, share a photo and we will make it right.'],
+  ['Cancellations','Orders can be cancelled before preparation starts for a full refund.'],
+  ['Timelines','Refunds are returned to the original payment method within 5–7 working days.']]),
+};
+const legal=(t,secs)=>`${back}<article class="legal"><h1>${t}</h1><p class="sub"><b>Last updated:</b> December 2026</p>${secs.map(([h,b])=>`<h2>${h}</h2>${b.startsWith('<')?b:`<p>${b}</p>`}`).join('')}</article>`;
+
+/* ---------- router ---------- */
+function route(){
+ const [,page='',arg]=location.hash.split('/');
+ const fn=PAGES[page];
+ $('#home').hidden=!!fn;$('#view').hidden=!fn;
+ if(fn){$('#view').innerHTML=`<div class="page">${fn(arg)}</div>`;scrollTo(0,0);bindSettings();}
+ $('#tabHome').classList.toggle('on',!fn);$('#tabRewards').classList.toggle('on',page==='rewards');
+ drawer.classList.remove('open');observe();
+}
+function bindSettings(){
+ const f=$('#settingsForm');if(!f)return;
+ f.onsubmit=e=>{e.preventDefault();S.user.name=f.name.value.trim();
+  S.prefs={orderUpdates:f.orderUpdates.checked,offers:f.offers.checked,sms:f.sms.checked,diet:[...f.querySelectorAll('[name=diet]:checked')].map(x=>x.value)};
+  persist();syncUser();toast('Settings saved ✓');};
+}
+function syncUser(){
+ $('#welcome').innerHTML=S.user?`Hi ${esc(S.user.name||'+91 '+S.user.phone)}<small>${S.stamps}/8 stamps · view settings</small>`:'welcome<small>Sign in to see your rewards</small>';
+ $('#signinBox').hidden=!!S.user;
+}
+
+/* ---------- one click handler for everything ---------- */
+const ACTS={
+ cart:openCart,checkout,mode:()=>openMode(),help:openHelp,
+ notifs:()=>needLogin(openNotifs),
+ account:()=>S.user?(closeDlg(),location.hash='#/settings'):login(),
+ logout:()=>{S.user=null;persist();syncUser();toast('Signed out');location.hash='#/';},
+ wipe:()=>{if(confirm('Clear your cart, orders and settings on this device?')){Object.keys(localStorage).filter(k=>k.startsWith('dolcy_')).forEach(k=>localStorage.removeItem(k));location.hash='#/';location.reload();}},
+ soon:()=>toast('Coming soon to your area'),
+};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act],[data-add],[data-fav],[data-inc],[data-dec],[data-close],[data-go],[data-post],[data-outlet],[data-pick-mode],[data-topic],[data-reorder],[data-mode]');
+ if(!t)return;const d=t.dataset;
+ if(d.act){e.preventDefault();ACTS[d.act]?.();}
+ else if(d.add)addToCart(d.add,t);
+ else if(d.fav)needLogin(()=>{const i=S.favs.indexOf(d.fav);i<0?S.favs.push(d.fav):S.favs.splice(i,1);persist();
+  document.querySelectorAll(`[data-fav="${d.fav}"]`).forEach(b=>b.textContent=i<0?'♥':'♡');toast(i<0?'Saved to favourites':'Removed from favourites');if(location.hash==='#/favourites')route();});
+ else if(d.inc){S.cart[d.inc]++;syncCart();openCart();}
+ else if(d.dec){--S.cart[d.dec]||delete S.cart[d.dec];syncCart();openCart();}
+ else if('close' in d){e.preventDefault();closeDlg();drawer.classList.remove('open');}
+ else if(d.go)location.hash=d.go;
+ else if(d.post)openPost(+d.post);
+ else if(d.outlet){S.outlet=d.outlet;if(S.mode==='delivery')S.mode='takeaway';syncMode();closeDlg();toast(`Ordering from ${outlet().n}`);if($('#view').hidden===false)route();}
+ else if(d.pickMode){if(d.pickMode==='delivery')openMode('delivery');else{S.mode=d.pickMode;syncMode();openMode(d.pickMode);}}
+ else if(d.topic)say(d.topic);
+ else if(d.reorder){const o=S.orders.find(o=>o.id===d.reorder);Object.entries(o.items).forEach(([id,q])=>S.cart[id]=(S.cart[id]||0)+q);syncCart();openCart();}
+ else if(d.mode){S.mode=d.mode;syncMode();openMode(d.mode);}
+});
+
+/* home: filters + search */
+let f='all';
+const apply=()=>document.querySelectorAll('#home .card').forEach(c=>c.hidden=!(f==='all'||c.dataset.t.includes(f)||c.closest('#bowlGrid,#newGrid')));
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#chips .on').classList.remove('on');b.classList.add('on');f=b.dataset.f;apply();};
+$('#search').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.value.trim())location.hash='#/search/'+encodeURIComponent(e.target.value.trim());});
+$('#inlineLogin').onsubmit=e=>{e.preventDefault();otp(e.target.phone.value);};
+
+/* carousel */
+const slides=$('#slides'),dots=$('#dots'),n=slides.children.length;let s=0;
+dots.innerHTML='<i></i>'.repeat(n);
+const go=i=>{s=i%n;slides.style.transform=`translateX(-${s*100}%)`;[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===s));[...slides.children].forEach((d,j)=>d.classList.toggle('active',j===s));};
+dots.onclick=e=>{const i=[...dots.children].indexOf(e.target);if(i>=0)go(i);};
+go(0);setInterval(()=>go(s+1),4000);
+
+/* drawer */
+menuBtn.onclick=()=>drawer.classList.add('open');
+addEventListener('keydown',e=>e.key==='Escape'&&drawer.classList.remove('open'));
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>t.style.transitionDelay='',900);}}),{threshold:.12});
+function observe(){document.querySelectorAll('.sh,.card,.cat,.promo,.signin,.yours,.story,.ingr,.cta,.post,.nut .panel').forEach(el=>{
+ if(el.classList.contains('reveal'))return;el.classList.add('reveal');el.style.transitionDelay=`${[...el.parentNode.children].indexOf(el)%6*70}ms`;io.observe(el);});}
+
+addEventListener('hashchange',route);
+syncCart();syncMode();syncUser();$('#notifDot').hidden=load('seenNotifs',false);route();
+</script>
+</body>
+</html>
